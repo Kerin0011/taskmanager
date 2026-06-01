@@ -24,13 +24,13 @@ Este proyecto usara una arquitectura frontend simple por capas (`layered archite
 
 La idea es separar la aplicacion por responsabilidades para que sea mas facil de aprender, mantener y escalar poco a poco:
 
-- `main.js` como punto de arranque.
-- `router/` para la navegacion SPA.
-- `views/` para las pantallas principales.
-- `components/` para piezas reutilizables.
-- `services/` para datos, sesion y comunicacion con el backend fake.
-- `utils/` para funciones auxiliares.
-- `styles/` para estilos globales y apoyo visual.
+- `client/main.js` como punto de arranque.
+- `client/router/` para la navegacion SPA.
+- `client/views/` para las pantallas principales.
+- `client/components/` para piezas reutilizables.
+- `api/` para datos, sesion y comunicacion con el backend fake.
+- `client/utils/` para funciones auxiliares.
+- `client/styles/` para estilos globales y apoyo visual.
 
 Esta decision busca que el equipo entienda primero como funciona una SPA antes de pasar a arquitecturas mas avanzadas o mas modulares por dominio.
 
@@ -92,21 +92,24 @@ La SPA deberia incluir, como minimo, los siguientes modulos o vistas:
 La estructura inicial del proyecto sera sencilla y progresiva:
 
 ```text
-src/
+client/
   main.js
   router/
   views/
   components/
-  services/
   utils/
   styles/
+api/
+  authService.js
+  taskService.js
+  storageService.js
 ```
 
 ### Principios de arquitectura
 
 - Cada modulo debe encargarse de una responsabilidad clara.
 - Las vistas no deben contener toda la logica de negocio.
-- El acceso al backend debe centralizarse en `services`.
+- El acceso al backend fake debe centralizarse en `api`.
 - La logica de permisos debe aislarse en el sistema de routing o en utilidades de autorizacion.
 - Los componentes compartidos deben ser reutilizables y faciles de identificar.
 - Las vistas deben apoyarse en Tailwind CSS para mantener consistencia visual y velocidad de construccion.

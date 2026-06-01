@@ -12,13 +12,13 @@ Este repositorio usa una arquitectura frontend simple por capas (`layered archit
 
 La prioridad no es aplicar una estructura compleja, sino ayudar a que el estudiante entienda con claridad como se separan las responsabilidades principales de la aplicacion:
 
-- `main.js` inicia la app.
-- `router/` gestiona navegacion y proteccion basica de rutas.
-- `views/` contiene las pantallas.
-- `components/` agrupa piezas reutilizables.
-- `services/` maneja datos, sesion y backend fake.
-- `utils/` concentra helpers pequenos.
-- `styles/` organiza estilos globales.
+- `client/main.js` inicia la app.
+- `client/router/` gestiona navegacion y proteccion basica de rutas.
+- `client/views/` contiene las pantallas.
+- `client/components/` agrupa piezas reutilizables.
+- `api/` maneja datos, sesion y backend fake.
+- `client/utils/` concentra helpers pequenos.
+- `client/styles/` organiza estilos globales.
 
 ## Prioridades del repositorio
 
@@ -97,14 +97,17 @@ La prioridad no es aplicar una estructura compleja, sino ayudar a que el estudia
 Usar o aproximarse a una organizacion como esta:
 
 ```text
-src/
+client/
   main.js
   router/
   views/
   components/
-  services/
   utils/
   styles/
+api/
+  authService.js
+  taskService.js
+  storageService.js
 ```
 
 ## Criterios para nuevas contribuciones

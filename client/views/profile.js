@@ -1,18 +1,12 @@
-<!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mi perfil | TaskFlowSPA</title>
-  </head>
-  <body class="min-h-screen bg-sky-50 text-slate-800">
-    <header class="border-b border-blue-100 bg-white/90 backdrop-blur">
+export function profileView() {
+  return `
+<header class="border-b border-blue-100 bg-white/90 backdrop-blur">
       <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a class="text-xl font-black text-blue-900" href="/src/views/home.html">TaskFlowSPA</a>
+        <a class="text-xl font-black text-blue-900" href="/">TaskFlowSPA</a>
         <nav class="hidden gap-3 md:flex">
-          <a class="rounded-full px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-blue-50 hover:text-blue-700" href="/src/views/dashboard.html">Dashboard</a>
-          <a class="rounded-full px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-blue-50 hover:text-blue-700" href="/src/views/tasks.html">Tareas</a>
-          <a class="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white" href="/src/views/profile.html">Perfil</a>
+          <a class="rounded-full px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-blue-50 hover:text-blue-700" href="/dashboard">Dashboard</a>
+          <a class="rounded-full px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-blue-50 hover:text-blue-700" href="/tasks">Tareas</a>
+          <a class="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white" href="/profile">Perfil</a>
         </nav>
       </div>
     </header>
@@ -26,10 +20,14 @@
         </aside>
 
         <section class="rounded-[2rem] border border-blue-100 bg-white p-8 shadow-xl shadow-blue-50">
-          <form class="grid gap-5">
+          <form id="profile-form" class="grid gap-5">
             <div>
               <label class="mb-2 block text-sm font-medium text-slate-700" for="name">Nombre</label>
-              <input id="name" type="text" value="Ana Torres" class="w-full rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-slate-900 focus:border-blue-400 focus:outline-none" />
+              <input id="name" type="text" value="Ana" class="w-full rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-slate-900 focus:border-blue-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-medium text-slate-700" for="profile-lastname">Apellido</label>
+              <input id="profile-lastname" type="text" value="Torres" class="w-full rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-slate-900 focus:border-blue-400 focus:outline-none" />
             </div>
             <div>
               <label class="mb-2 block text-sm font-medium text-slate-700" for="profile-email">Correo</label>
@@ -40,14 +38,19 @@
               <input id="password-new" type="password" placeholder="Actualiza tu contrasena" class="w-full rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-blue-400 focus:outline-none" />
             </div>
             <div class="flex flex-col gap-3 pt-2 sm:flex-row">
-              <a class="inline-flex items-center justify-center rounded-2xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-500" href="/src/views/profile.html">Guardar cambios</a>
-              <a class="inline-flex items-center justify-center rounded-2xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-blue-700 hover:bg-blue-50" href="/src/views/login.html">Eliminar mi cuenta</a>
+              <button id="profile-save" type="submit" class="inline-flex items-center justify-center rounded-2xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-500">Guardar cambios</button>
+              <button id="profile-delete" type="button" class="inline-flex items-center justify-center rounded-2xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-blue-700 hover:bg-blue-50">Eliminar mi cuenta</button>
             </div>
           </form>
         </section>
       </section>
     </main>
+  `;
+}
 
-    <script type="module" src="../main.js"></script>
-  </body>
-</html>
+
+export function render(container) {
+  container.innerHTML = profileView();
+}
+
+export const profileBodyClass = `min-h-screen bg-sky-50 text-slate-800`;

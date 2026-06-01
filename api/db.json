@@ -1,0 +1,22 @@
+{
+  "users": [
+    {
+      "id": "SHD-kJ0fL-g",
+      "name": "kerin",
+      "lastName": "barranco",
+      "email": "kerin1234@gmail.com",
+      "password": "123456",
+      "role": "ADMIN"
+    },
+    {
+      "id": "Uvi38YFgSvk",
+      "name": "kerin",
+      "lastName": "",
+      "email": "kerin123@gmail.com",
+      "password": "123456",
+      "role": "USER"
+    }
+  ],
+  "tasks": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}
