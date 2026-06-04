@@ -1,3 +1,4 @@
+// Vista de listado de tareas donde se renderizan las tarjetas de cada tarea.
 export function tasksView() {
   return `
 <header class="border-b border-blue-100 bg-white/90 backdrop-blur">

@@ -3,6 +3,8 @@ import { initializeUsers } from "../api/authService.js";
 import { initializeTasks } from "../api/taskService.js";
 import { setupRouter } from "./router/router.js";
 
+// Punto de entrada principal de la aplicacion.
+// Inicializa los datos de usuarios y tareas antes de montar el router.
 async function bootstrap() {
   await initializeUsers();
   await initializeTasks();

@@ -1,14 +1,18 @@
 import { loadData, saveData, removeData, createId } from "./storageService.js";
 
+// Base de la API con json-server local.
 const API_BASE = "http://localhost:3000";
 const USERS_KEY = "users";
 const SESSION_KEY = "session";
 
+// Quita la contrasena antes de exponer el usuario en el frontend.
 function sanitizeUser(user) {
   const { password, ...rest } = user;
   return rest;
 }
 
+// Ejecuta una peticion fetch contra el backend falso y devuelve JSON.
+// Esta funcion se usa para sincronizar datos en segundo plano.
 async function requestJson(path, options = {}) {
   try {
     const response = await fetch(`${API_BASE}${path}`, {
@@ -29,29 +33,35 @@ async function requestJson(path, options = {}) {
   }
 }
 
+// Carga usuarios desde el backend falso y los guarda en localStorage.
 export async function initializeUsers() {
   const users = await requestJson("/users");
   saveData(USERS_KEY, Array.isArray(users) ? users : []);
 }
 
+// Devuelve todos los usuarios guardados en localStorage.
 export function getAllUsers() {
   return loadData(USERS_KEY, []);
 }
 
+// Busca un usuario por correo, ignorando mayusculas y minusculas.
 export function findUserByEmail(email) {
   const users = getAllUsers();
   return users.find((user) => user.email.toLowerCase() === email.toLowerCase());
 }
 
+// Busca un usuario por su id.
 export function getUserById(id) {
   const users = getAllUsers();
   return users.find((user) => user.id === id);
 }
 
+// Devuelve la sesion activa desde localStorage.
 export function getSession() {
   return loadData(SESSION_KEY, null);
 }
 
+// Devuelve el usuario actualmente autenticado o null si no hay sesion.
 export function getCurrentUser() {
   const session = getSession();
   if (!session?.userId) {
@@ -61,6 +71,7 @@ export function getCurrentUser() {
   return user ? sanitizeUser(user) : null;
 }
 
+// Valida credenciales y guarda la sesion si son correctas.
 export function login(credentials) {
   const user = findUserByEmail(credentials.email);
   if (!user || user.password !== credentials.password) {
@@ -71,10 +82,12 @@ export function login(credentials) {
   return sanitizeUser(user);
 }
 
+// Elimina la sesion activa.
 export function logout() {
   removeData(SESSION_KEY);
 }
 
+// Guarda un nuevo usuario en el backend falso en segundo plano.
 async function persistUser(newUser) {
   await requestJson("/users", {
     method: "POST",
@@ -82,6 +95,7 @@ async function persistUser(newUser) {
   });
 }
 
+// Actualiza un usuario en el backend falso en segundo plano.
 async function persistUpdatedUser(user) {
   await requestJson(`/users/${user.id}`, {
     method: "PUT",
@@ -89,12 +103,14 @@ async function persistUpdatedUser(user) {
   });
 }
 
+// Elimina un usuario en el backend falso en segundo plano.
 async function deleteUserFromServer(userId) {
   await requestJson(`/users/${userId}`, {
     method: "DELETE",
   });
 }
 
+// Registra un nuevo usuario y crea la sesion automaticamente.
 export function registerUser(payload) {
   const existingUser = findUserByEmail(payload.email);
   if (existingUser) {
@@ -127,6 +143,7 @@ export function registerUser(payload) {
   };
 }
 
+// Actualiza los datos del usuario actual.
 export function updateCurrentUser(updates) {
   const session = getSession();
   if (!session?.userId) {
@@ -168,6 +185,7 @@ export function updateCurrentUser(updates) {
   };
 }
 
+// Elimina al usuario actual y cierra su sesion.
 export function deleteCurrentUser() {
   const session = getSession();
   if (!session?.userId) {

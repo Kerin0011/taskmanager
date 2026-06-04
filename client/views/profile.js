@@ -1,3 +1,4 @@
+// Vista de perfil que permite editar datos del usuario y eliminar su cuenta.
 export function profileView() {
   return `
 <header class="border-b border-blue-100 bg-white/90 backdrop-blur">

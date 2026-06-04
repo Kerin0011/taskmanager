@@ -1,3 +1,4 @@
+// Vista pública de portada con enlaces a login, registro y las vistas principales.
 export function homeView() {
   return `
 <header class="border-b border-blue-100 bg-white/90 backdrop-blur">

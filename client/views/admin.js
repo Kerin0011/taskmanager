@@ -1,3 +1,4 @@
+// Vista administrativa exclusiva para el rol ADMIN, muestra usuarios y acciones de gestion.
 export function adminView() {
   return `
 <header class="border-b border-blue-100 bg-white/90 backdrop-blur">

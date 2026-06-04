@@ -1,1 +1,2 @@
+/* Archivo global de estilos. Se importa Tailwind CSS para que la aplicacion use clases utilitarias. */
 @import "tailwindcss";

@@ -1,3 +1,4 @@
+// Vista de formulario para crear o editar una tarea, reutilizada en la ruta /task-form.
 export function task_formView() {
   return `
 <header class="border-b border-blue-100 bg-white/90 backdrop-blur">

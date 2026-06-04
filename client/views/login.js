@@ -1,3 +1,4 @@
+// Vista de inicio de sesion con formulario de autenticacion.
 export function loginView() {
   return `
 <main class="grid min-h-screen lg:grid-cols-[1fr_0.95fr]">

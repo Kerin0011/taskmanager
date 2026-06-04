@@ -1,3 +1,4 @@
+// Vista 404 para rutas no definidas en la SPA.
 export function not_foundView() {
   return `
 <main class="flex min-h-screen items-center justify-center px-6 py-10">

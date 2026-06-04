@@ -1,3 +1,4 @@
+// Vista de registro de usuarios para crear una nueva cuenta.
 export function registerView() {
   return `
 <main class="grid min-h-screen lg:grid-cols-[0.95fr_1.05fr]">
